@@ -10,6 +10,8 @@ from beacon_api import Client
 BEACON_URL = "https://beacon-wod.maris.nl"
 TABLE = "easy_wod"
 MAX_ROWS = 1_000_000
+# the web server refuses requests without a client name
+USER_AGENT = "beacon-wod-notebooks"
 
 _HERE = Path(__file__).parent
 # Colab has no repo, so the image goes next to the notebook
@@ -18,7 +20,7 @@ IMAGES_DIR = _HERE.parent / "images" if (_HERE.parent / "images").is_dir() else 
 
 def connect(url: str = BEACON_URL) -> Client:
     """Return a client for the public Beacon WOD instance."""
-    return Client(url)
+    return Client(url, user_agent=USER_AGENT)
 
 
 def timed_query(client, sql: str):

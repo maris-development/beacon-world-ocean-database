@@ -69,3 +69,16 @@ def test_setup_cell_gets_helper():
         "raw.githubusercontent.com/maris-development/beacon-world-ocean-database/main/notebooks/wod_helpers.py"
         in SETUP_CELL
     )
+
+
+def test_connect_sends_user_agent(monkeypatch):
+    calls = {}
+
+    def fake_client(url, **kwargs):
+        calls["url"] = url
+        calls.update(kwargs)
+
+    monkeypatch.setattr(wod_helpers, "Client", fake_client)
+    wod_helpers.connect()
+    assert calls["url"] == "https://beacon-wod.maris.nl"
+    assert calls["user_agent"] == "beacon-wod-notebooks"
