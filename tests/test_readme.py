@@ -22,3 +22,8 @@ def test_gallery_titles_have_one_number():
     assert not re.search(r"\d\d\. \d\d\. ", README)
     for number in range(1, 11):
         assert f"**[{number:02d}. " in README
+
+
+def test_readme_warns_that_use_cases_are_demonstrations():
+    section = README.split("### Science use cases")[1].split("###")[0]
+    assert "DEMONSTRATION ONLY" in section

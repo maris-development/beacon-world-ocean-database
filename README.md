@@ -55,6 +55,9 @@ LIMIT 1000
 
 ### Science use cases
 
+> ⚠️ **DEMONSTRATION ONLY. THESE ARE NOT SCIENTIFIC RESULTS.**
+> The use case notebooks show how to use Beacon. Their methods are simple on purpose and have no peer review. Do not use the numbers or the figures as scientific evidence, and do not cite them.
+
 | | |
 |---|---|
 | <img src="images/06-use-case-warming-trend.png" width="320" alt="Use case: is the North Atlantic getting warmer?"> | **[06. Use case: is the North Atlantic getting warmer?](notebooks/06-use-case-warming-trend.ipynb)**<br>Does the upper 700 m of the North Atlantic get warmer?<br><br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maris-development/beacon-world-ocean-database/blob/main/notebooks/06-use-case-warming-trend.ipynb) |

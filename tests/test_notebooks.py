@@ -90,3 +90,12 @@ def test_last_cell_links_to_beacon(nb):
     last = source(nb["cells"][-1])
     assert "https://github.com/maris-development/beacon)" in last
     assert "https://docs.beacon-datalake.org/" in last
+
+
+def test_use_case_notebooks_start_with_demonstration_warning(nb):
+    if "use-case" not in nb["path"].stem:
+        pytest.skip("not a use case notebook")
+    first = source(nb["cells"][0])
+    assert "DEMONSTRATION ONLY. THIS IS NOT A SCIENTIFIC RESULT." in first
+    assert first.index("DEMONSTRATION ONLY") < first.index("## Question")
+    assert "not a scientific result" in source(nb["cells"][-2])
