@@ -25,3 +25,10 @@ def test_website_build_does_not_run_notebooks():
     workflow = (ROOT / ".github" / "workflows" / "website.yml").read_text(encoding="utf-8")
     assert "jupyter book build --html" in workflow
     assert "--execute" not in workflow
+
+
+def test_website_menu_links_to_beacon():
+    config = yaml.safe_load((ROOT / "myst.yml").read_text(encoding="utf-8"))
+    urls = [item["url"] for item in config["site"]["nav"]]
+    assert "https://github.com/maris-development/beacon" in urls
+    assert "https://docs.beacon-datalake.org/" in urls

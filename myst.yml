@@ -36,5 +36,13 @@ project:
         - file: notebooks/10-beacondb-local-wod.ipynb
 site:
   template: book-theme
+  nav:
+    - title: Beacon on GitHub
+      url: https://github.com/maris-development/beacon
+    - title: Beacon documentation
+      url: https://docs.beacon-datalake.org/
+  actions:
+    - title: Notebooks on GitHub
+      url: https://github.com/maris-development/beacon-world-ocean-database
   options:
     logo_text: Beacon × World Ocean Database

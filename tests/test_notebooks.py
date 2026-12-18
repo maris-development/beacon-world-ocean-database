@@ -84,3 +84,9 @@ def test_each_query_cell_shows_time_and_rows(nb):
         if ".to_pandas_dataframe()" in cell:
             assert cell.startswith("%%time\n")
             assert "rows" in cell
+
+
+def test_last_cell_links_to_beacon(nb):
+    last = source(nb["cells"][-1])
+    assert "https://github.com/maris-development/beacon)" in last
+    assert "https://docs.beacon-datalake.org/" in last

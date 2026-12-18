@@ -109,9 +109,16 @@ jupyter book start
 
 ## More about Beacon
 
-- Source code: <https://github.com/maris-development/beacon>
+Beacon is an open source query engine for scientific data. It queries NetCDF, Zarr, Parquet and other files in place, with SQL. [MARIS](https://www.maris.nl/) develops it.
+
+- Source code: <https://github.com/maris-development/beacon>. Give it a star if these notebooks help you.
 - Documentation: <https://docs.beacon-datalake.org/>
-- BeaconDB, the engine as a Python package: `pip install beacondb` (beta)
+- Python client: [`beacon-api` on PyPI](https://pypi.org/project/beacon-api/) and its [documentation](https://docs.beacon-datalake.org/docs/2.1.0/connect/python.html)
+- BeaconDB, the engine as a Python package (beta): [`beacondb` on PyPI](https://pypi.org/project/beacondb/) and its [quick start](https://docs.beacon-datalake.org/docs/2.1.0/beacondb/getting-started.html)
+- How Beacon reads WOD ragged NetCDF files: [NetCDF reference](https://docs.beacon-datalake.org/docs/2.1.0/formats/netcdf-reference#ragged-files)
+- Other public Beacon instances: [available nodes](https://docs.beacon-datalake.org/available-nodes/available-nodes)
+- Example setups for your own Beacon server: <https://github.com/maris-development/beacon-example>
+- Questions and problems: [issues of this repo](https://github.com/maris-development/beacon-world-ocean-database/issues)
 
 ## License
 
