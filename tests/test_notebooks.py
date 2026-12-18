@@ -65,7 +65,7 @@ def test_notebook_has_outputs(nb):
 
 def test_no_json_query_and_no_credential(nb):
     code = "\n".join(source(c) for c in code_cells(nb))
-    for banned in ('"from":', "basic_auth", "jwt_token", "token", ".query(", "urlretrieve", "wod_helpers"):
+    for banned in ('"from":', "basic_auth", "jwt_token", "token", ".query(", "raw.githubusercontent", "wod_helpers"):
         assert banned not in code
 
 

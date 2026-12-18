@@ -66,6 +66,7 @@ LIMIT 1000
 | | |
 |---|---|
 | <img src="images/09-export-and-local-query.png" width="320" alt="09. Export a subset and query it on your laptop"> | **[09. 09. Export a subset and query it on your laptop](notebooks/09-export-and-local-query.ipynb)**<br>How do I continue on my laptop with a subset?<br><br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maris-development/beacon-world-ocean-database/blob/main/notebooks/09-export-and-local-query.ipynb) |
+| <img src="images/10-beacondb-local-wod.png" width="320" alt="BeaconDB: query raw WOD NetCDF files on your laptop"> | **[10. BeaconDB: query raw WOD NetCDF files on your laptop](notebooks/10-beacondb-local-wod.ipynb)**<br>How do I analyze World Ocean Database files on my laptop, with no server?<br><br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maris-development/beacon-world-ocean-database/blob/main/notebooks/10-beacondb-local-wod.ipynb) |
 
 ## The data
 
