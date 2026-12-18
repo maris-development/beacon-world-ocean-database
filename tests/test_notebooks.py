@@ -79,6 +79,6 @@ def test_queries_filter_nulls(nb):
 def test_each_query_cell_shows_time_and_rows(nb):
     cells = [source(c) for c in code_cells(nb)]
     for cell in cells:
-        if "client.sql_query(" in cell:
+        if ".to_pandas_dataframe()" in cell:
             assert cell.startswith("%%time\n")
             assert "rows" in cell
