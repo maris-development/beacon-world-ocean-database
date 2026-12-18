@@ -12,6 +12,9 @@
 
 ## Global Constraints
 
+- **Change after Task 1, by the owner:** no helper module and no download of code. `notebooks/wod_helpers.py` does not exist. Where a task says `timed_query` or `save_figure`, use a `%%time` query cell that prints the row count, and `python tools/export_images.py` for the images. The setup cell is: `%pip install -q beacon-api pandas pyarrow matplotlib cartopy`, `from beacon_api import Client`, `client = Client("https://beacon-wod.maris.nl", user_agent="beacon-wod-notebooks")`.
+- Use `COUNT(depth)`, not `COUNT(*)` or `COUNT(time)`. The owner decided this.
+
 - Instance: `https://beacon-wod.maris.nl`. Table: `easy_wod`. The owner gave this name.
 - All queries use SQL. No JSON query format.
 - All queries to the instance go through `beacon-api`. Exception: notebooks 09 and 10 use `beacondb` for local files.

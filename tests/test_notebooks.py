@@ -8,14 +8,9 @@ import pytest
 ROOT = Path(__file__).parent.parent
 NOTEBOOKS = sorted((ROOT / "notebooks").glob("*.ipynb"))
 
-SETUP_CELL = '''import os, urllib.request
-if not os.path.exists("wod_helpers.py"):
-    urllib.request.urlretrieve(
-        "https://raw.githubusercontent.com/maris-development/beacon-world-ocean-database/main/notebooks/wod_helpers.py",
-        "wod_helpers.py",
-    )
-from wod_helpers import connect, timed_query, save_figure
-client = connect()'''
+SETUP_CELL = '''from beacon_api import Client
+
+client = Client("https://beacon-wod.maris.nl", user_agent="beacon-wod-notebooks")'''
 
 
 def source(cell):
@@ -70,7 +65,7 @@ def test_notebook_has_outputs(nb):
 
 def test_no_json_query_and_no_credential(nb):
     code = "\n".join(source(c) for c in code_cells(nb))
-    for banned in ('"from":', "basic_auth", "jwt_token", "token", ".query("):
+    for banned in ('"from":', "basic_auth", "jwt_token", "token", ".query(", "urlretrieve", "wod_helpers"):
         assert banned not in code
 
 
@@ -79,3 +74,11 @@ def test_queries_filter_nulls(nb):
     for sql in re.findall(r'"""(.*?)"""', code, flags=re.S):
         if "temperature" in sql and "easy_wod" in sql:
             assert "temperature IS NOT NULL" in sql or "temperature_qc = 0" in sql
+
+
+def test_each_query_cell_shows_time_and_rows(nb):
+    cells = [source(c) for c in code_cells(nb)]
+    for cell in cells:
+        if "client.sql_query(" in cell:
+            assert cell.startswith("%%time\n")
+            assert "rows" in cell

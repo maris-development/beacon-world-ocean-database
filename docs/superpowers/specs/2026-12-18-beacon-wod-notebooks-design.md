@@ -83,8 +83,8 @@ notebooks/
   02-query-filters.ipynb
   ...
   10-beacondb-local-wod.ipynb
-  wod_helpers.py           small shared functions
 images/                    one PNG for each notebook, used by README and posts
+tools/export_images.py     makes the PNG files from the notebook outputs
 .gitignore                 data/, .env, .env.*, checkpoints
 data/                      local downloads, not committed
 ```
@@ -116,8 +116,10 @@ The owner did not make these decisions. The owner can change them.
 - Plots: matplotlib with cartopy. Static PNG images show on GitHub and on LinkedIn.
 - Notebooks stay committed with outputs. A reader sees the result without a run.
 - Each notebook starts with a `%pip install` cell for Colab.
-- Each notebook saves its main figure to `images/NN-name.png` at 1200 x 627 pixels, the LinkedIn link image size.
-- `wod_helpers.py` contains only three functions: client connection, timed query, figure save. Each notebook stays readable without it.
+- `tools/export_images.py` takes the last figure of each notebook and writes `images/NN-name.png` at 1200 x 627 pixels, the LinkedIn link image size.
+- No helper module and no download of code. Each notebook is self-contained and uses only `beacon-api` and standard packages. The owner decided this.
+- Each query cell starts with `%%time` and prints the row count.
+- The client sends the user agent `beacon-wod-notebooks`. The web server refuses a request without a client name. The owner decided this.
 - Use case 06 uses one basin and a fixed depth layer. The builder selects the basin after the schema check and the data coverage check.
 - Notebook 10 downloads a small WOD subset from NCEI, one year and one instrument type, into `data/`.
 - Approval for live queries: before each notebook run, the builder states in chat the target, the queries and the expected result. The builder waits for "yes".
