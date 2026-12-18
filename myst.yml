@@ -1,0 +1,40 @@
+version: 1
+project:
+  title: Beacon and the World Ocean Database
+  description: Notebooks that query 3.5 billion ocean measurements with SQL, with Beacon and the public World Ocean Database instance.
+  keywords: [beacon, world ocean database, oceanography, sql, netcdf, notebooks]
+  github: https://github.com/maris-development/beacon-world-ocean-database
+  license:
+    code: MIT
+  exclude:
+    - docs/**
+    - tests/**
+    - tools/**
+    - .venv/**
+    - notebooks/data/**
+  toc:
+    - file: README.md
+    - title: Start
+      children:
+        - file: notebooks/01-quickstart.ipynb
+    - title: Queries
+      children:
+        - file: notebooks/02-query-filters.ipynb
+    - title: Visualizations
+      children:
+        - file: notebooks/03-maps.ipynb
+        - file: notebooks/04-profiles-and-sections.ipynb
+        - file: notebooks/05-time-series.ipynb
+    - title: Science use cases
+      children:
+        - file: notebooks/06-use-case-warming-trend.ipynb
+        - file: notebooks/07-use-case-seasonal-cycle.ipynb
+        - file: notebooks/08-use-case-data-coverage.ipynb
+    - title: Export and local analysis
+      children:
+        - file: notebooks/09-export-and-local-query.ipynb
+        - file: notebooks/10-beacondb-local-wod.ipynb
+site:
+  template: book-theme
+  options:
+    logo_text: Beacon × World Ocean Database

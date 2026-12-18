@@ -7,3 +7,4 @@ __pycache__/
 .venv/
 .superpowers/
 .pytest_cache/
+_build/

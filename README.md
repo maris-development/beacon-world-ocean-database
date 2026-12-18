@@ -96,6 +96,17 @@ jupyter lab
 
 Python 3.11 or later is necessary.
 
+## The website
+
+The notebooks are also a website: <https://maris-development.github.io/beacon-world-ocean-database/>. GitHub builds it from the `main` branch with [Jupyter Book](https://jupyterbook.org/). The build uses the saved outputs of the notebooks and sends no query to the instance.
+
+To see the website on your computer (Node.js is necessary):
+
+```bash
+pip install jupyter-book==2.2.0
+jupyter book start
+```
+
 ## More about Beacon
 
 - Source code: <https://github.com/maris-development/beacon>
@@ -104,4 +115,4 @@ Python 3.11 or later is necessary.
 
 ## License
 
-The notebooks and the code in this repo have the MIT license. See [LICENSE](LICENSE). The data belong to the World Ocean Database of NOAA NCEI.
+The notebooks and the code in this repo have the MIT license. See the `LICENSE` file. The data belong to the World Ocean Database of NOAA NCEI.
