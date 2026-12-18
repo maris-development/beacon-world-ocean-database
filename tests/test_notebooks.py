@@ -43,7 +43,9 @@ def test_first_cell_has_title_badge_and_question(nb):
 
 def test_setup_cell_matches_template(nb):
     setup = source(code_cells(nb)[0])
-    assert setup.startswith("%pip install -q beacon-api ")
+    assert setup.startswith("%pip install -q beacon-api==1.3.4 ")
+    if "beacondb" in setup:
+        assert "beacondb==2.1.0" in setup
     assert SETUP_CELL in setup
 
 

@@ -16,3 +16,9 @@ def test_each_notebook_is_in_the_gallery_with_a_badge():
     for notebook in (ROOT / "notebooks").glob("*.ipynb"):
         assert f"(notebooks/{notebook.name})" in README
         assert f"/blob/main/notebooks/{notebook.name})" in README
+
+
+def test_gallery_titles_have_one_number():
+    assert not re.search(r"\d\d\. \d\d\. ", README)
+    for number in range(1, 11):
+        assert f"**[{number:02d}. " in README
