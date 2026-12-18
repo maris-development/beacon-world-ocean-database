@@ -6,7 +6,7 @@ Instance: `https://beacon-wod.maris.nl` (Beacon 2.1.0). Checked on 2026-12-18.
 - Time range: 1770-01-01 to 2026-02-12 (`SELECT MIN(time), MAX(time)`, 65 s).
 - One row is one depth level of one cast. Cast columns repeat on each row.
 - A parameter with no value is null. Filter with `<parameter>_qc = 0` to get accepted values only.
-- The units of the parameters, apart from temperature and depth, are not verified here. See the WOD documentation of NCEI.
+- Units from the WOD file attributes: temperature in °C, oxygen and nitrate in µmol/kg. Salinity has no unit. The units of the other parameters are not verified here. See the WOD documentation of NCEI.
 
 ## Columns
 
@@ -29,11 +29,11 @@ Instance: `https://beacon-wod.maris.nl` (Beacon 2.1.0). Checked on 2026-12-18.
 | `salinity` | float32 | Salinity |
 | `salinity_qc` | int8 | WOD flag, 0 = accepted |
 | `pressure` | float32 | Pressure in dbar, can be null |
-| `oxygen` | float32 | Oxygen |
+| `oxygen` | float32 | Oxygen in µmol/kg |
 | `oxygen_qc` | float64 | WOD flag, 0 = accepted, null if no value |
 | `chlorophyll` | float32 | Chlorophyll |
 | `chlorophyll_qc` | float64 | WOD flag |
-| `nitrate` | float32 | Nitrate |
+| `nitrate` | float32 | Nitrate in µmol/kg |
 | `nitrate_qc` | float64 | WOD flag |
 | `phosphate` | float32 | Phosphate |
 | `phosphate_qc` | float64 | WOD flag |
