@@ -101,7 +101,7 @@ Python 3.11 or later is necessary.
 
 ## The website
 
-The notebooks are also a website: <https://maris-development.github.io/beacon-world-ocean-database/>. GitHub builds it from the `main` branch with [Jupyter Book](https://jupyterbook.org/). The build uses the saved outputs of the notebooks and sends no query to the instance.
+The notebooks are also a website: <https://maris-development.github.io/beacon-world-ocean-database/>.
 
 To see the website on your computer (Node.js is necessary):
 
@@ -112,15 +112,13 @@ jupyter book start
 
 ## More about Beacon
 
-Beacon is an open source query engine for scientific data. It queries NetCDF, Zarr, Parquet and other files in place, with SQL. [MARIS](https://www.maris.nl/) develops it.
+Beacon is an open source query engine for scientific data. It queries NetCDF, Zarr, Parquet and other files in place, with SQL.
 
 - Source code: <https://github.com/maris-development/beacon>. Give it a star if these notebooks help you.
 - Documentation: <https://docs.beacon-datalake.org/>
 - Python client: [`beacon-api` on PyPI](https://pypi.org/project/beacon-api/) and its [documentation](https://docs.beacon-datalake.org/docs/2.1.0/connect/python.html)
 - BeaconDB, the engine as a Python package (beta): [`beacondb` on PyPI](https://pypi.org/project/beacondb/) and its [quick start](https://docs.beacon-datalake.org/docs/2.1.0/beacondb/getting-started.html)
 - How Beacon reads WOD ragged NetCDF files: [NetCDF reference](https://docs.beacon-datalake.org/docs/2.1.0/formats/netcdf-reference#ragged-files)
-- Other public Beacon instances: [available nodes](https://docs.beacon-datalake.org/available-nodes/available-nodes)
-- Example setups for your own Beacon server: <https://github.com/maris-development/beacon-example>
 - Questions and problems: [issues of this repo](https://github.com/maris-development/beacon-world-ocean-database/issues)
 
 ## License
