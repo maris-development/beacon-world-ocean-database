@@ -1,6 +1,6 @@
 # Beacon and the World Ocean Database
 
-Query 3.5 billion ocean measurements with SQL. You need no account, no server and no download.
+Query 3.5 billion ocean measurements with SQL.
 
 This repo contains notebooks that show how to use [Beacon](https://github.com/maris-development/beacon) with the public World Ocean Database instance at `https://beacon-wod.maris.nl`. Each notebook answers one ocean question and shows the time of each query.
 
